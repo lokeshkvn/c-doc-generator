@@ -1,0 +1,21 @@
+## Task List
+- Backend
+  - [x] Scaffold FastAPI (or Express) app with `POST /generate` multipart handler.
+  - [x] Add temp-dir handling with size/type validation and cleanup.
+  - [x] Integrate ast-grep CLI for C/C++ patterns; parse `--json` output into function map.
+  - [x] Build LangChain prompt + OpenAI client; add streaming + per-function generation with concurrency cap.
+  - [x] Shape response schema `{functions: [{name, signature, extracted_comment, generated_doc}]}` with error partials.
+  - [ ] Add timeouts/error handling for ast-grep and LLM; unit tests for parser and a tiny e2e sample.
+- Frontend
+  - [ ] Scaffold React+Vite+TS UI; drag/drop file upload with validation.
+  - [ ] Wire “Generate docs” call to backend; handle streaming/chunked updates.
+  - [ ] Render results as function cards with signature, extracted comment, generated doc; add copy + download-all.
+  - [ ] Add loading/skeleton states and error toasts; basic styling (Tailwind/MUI/Chakra).
+- Infra/Docker
+  - [ ] Create `Dockerfile.backend` (python:3.11-slim; install ast-grep; run uvicorn).
+  - [ ] Create `Dockerfile.frontend` (node:20 build → nginx serve).
+  - [ ] Create `docker-compose.yml` wiring ports 3000/8000, env for `OPENAI_API_KEY`.
+- QA/Docs
+  - [ ] Test with sample C/C++ files (functions, comments, templates) and adjust patterns.
+  - [ ] Verify tmp cleanup and upload limits.
+  - [ ] Write README: setup, env vars, run with docker-compose, limits/known gaps.
